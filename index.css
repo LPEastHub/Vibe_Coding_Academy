@@ -1,0 +1,186 @@
+/* --- CUSTOM VIBE CODING DESIGN SYSTEM --- */
+
+/* 1. Global Definitions & Variables */
+:root {
+    /* Primary color palette */
+    --vibe-black: #090909;
+    --vibe-darker: #121212;
+    --vibe-dark: #1a1a1a;
+    --vibe-text: #f0f0f0;
+    --vibe-text-muted: #808080;
+    --vibe-text-subtle: #404040;
+    
+    /* Vibe Accent Colors (Electric Blue and Neon Green) */
+    --vibe-accent: #0f0; /* Green glow for "action" */
+    --vibe-secondary-accent: #0ef; /* Blue glow for "info" */
+    
+    /* Font families */
+    --vibe-font-sans: 'Inter', sans-serif;
+    --vibe-font-mono: 'IBM Plex Mono', monospace;
+    
+    --transition-standard: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body {
+    background-color: var(--vibe-black);
+    color: var(--vibe-text);
+    font-family: var(--vibe-font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 70px; /* offset for nav */
+}
+
+/* 2. Utility Classes */
+.mono { font-family: var(--vibe-font-mono); }
+.vibe-text { color: var(--vibe-accent) !important; text-shadow: 0 0 10px rgba(0, 255, 0, 0.3); }
+.vibe-text-subtle { color: var(--vibe-text-subtle) !important; }
+.bg-darker { background-color: var(--vibe-darker); }
+.bg-dark { background-color: var(--vibe-dark); }
+.pos-relative { position: relative; }
+.z-1 { z-index: 1; }
+.border-dashed { border-style: dashed !important; }
+.border-vibe-subtle { border-color: rgba(0, 255, 0, 0.15) !important; }
+
+/* 3. Global Redefinitions (Headings, Links, Text) */
+h1, h2, h3, h4, h5, h6 { color: var(--vibe-text); }
+p { color: var(--vibe-text-muted); }
+.text-secondary { color: var(--vibe-text-muted) !important; }
+.display-2 { line-height: 1.1; }
+
+/* 4. Layout Specific Stylings */
+
+/* Navbar */
+#navbar {
+    background-color: rgba(9, 9, 9, 0.85);
+    backdrop-filter: blur(10px);
+    border-color: #222 !important;
+}
+
+#navbar .nav-link {
+    color: var(--vibe-text);
+    transition: var(--transition-standard);
+    opacity: 0.8;
+}
+
+#navbar .nav-link:hover, 
+#navbar .nav-link.active {
+    color: var(--vibe-accent);
+    opacity: 1;
+}
+
+/* Home Section (Hero) */
+#home {
+    min-height: calc(100vh - 70px);
+    text-align: center;
+}
+
+.hero-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.15;
+    z-index: 0;
+}
+
+/* Cards (Standard & Minimal) */
+.vibe-card {
+    background-color: var(--vibe-darker);
+    border-color: #222 !important;
+    transition: var(--transition-standard);
+    top: 0;
+}
+
+.card-logo {
+    height: 60px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: 0.7;
+    transition: var(--transition-standard);
+}
+
+.vibe-card:hover {
+    top: -5px;
+    border-color: var(--vibe-accent) !important;
+    box-shadow: 0 5px 25px rgba(0, 255, 0, 0.1);
+}
+
+.vibe-card:hover .card-logo {
+    filter: none;
+    opacity: 1;
+}
+
+.vibe-card-minimal .card-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+/* Buttons */
+.btn-vibe {
+    background-color: var(--vibe-accent);
+    color: #000;
+    border: none;
+    transition: var(--transition-standard);
+}
+
+.btn-vibe:hover {
+    background-color: var(--vibe-accent);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    transform: scale(1.05);
+}
+
+.btn-vibe-secondary {
+    background-color: var(--vibe-darker);
+    color: var(--vibe-secondary-accent);
+    border: 1px solid #222;
+    transition: var(--transition-standard);
+}
+
+.btn-vibe-secondary:hover {
+    color: #fff;
+    background-color: rgba(0, 238, 255, 0.2);
+    border-color: var(--vibe-secondary-accent);
+}
+
+/* 5. Transitions and Animations */
+
+/* Simple initial animation for Hero */
+.anime-up {
+    animation: fadeUpIn 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* States for Scroll Animations */
+.anime-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.anime-active {
+    opacity: 1 !important;
+    transform: translateY(0px) !important;
+}
+
+/* Delays for grouped elements */
+.delay-1 { transition-delay: 0.2s !important; }
+.delay-2 { transition-delay: 0.4s !important; }
+.anime-delay-3 { transition-delay: 0.6s !important; }
+
+/* Keyframes */
+@keyframes fadeUpIn {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0px); }
+}
+
+/* Footer Font Size Utility */
+.fs-8 { font-size: 0.75rem !important; }
